@@ -1,0 +1,534 @@
+/* ======================================================
+   Animations — Deli//Break
+   ====================================================== */
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 3px;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #b68e76, #8a6b58);
+  transition: width 0.1s linear;
+}
+
+/* Sticky header shrink */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header .header-container {
+  transition:
+    padding 0.35s ease,
+    border-radius 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.header.is-scrolled .header-container {
+  padding-top: 3.5rem;
+  border-radius: 0 0 4rem 4rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+
+.header .header-logo {
+  transition:
+    font-size 0.35s ease,
+    margin 0.35s ease;
+}
+
+.header.is-scrolled .header-logo {
+  font-size: 5.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Page load intro */
+body.is-loading .header-logo,
+body.is-loading .order-title,
+body.is-loading .order-subtitle,
+body.is-loading .order-form-controls {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+body.is-loaded .header-logo {
+  animation: intro-fade 0.7s ease 0.05s forwards;
+}
+
+body.is-loaded .order-title {
+  animation: intro-fade 0.7s ease 0.15s forwards;
+}
+
+body.is-loaded .order-subtitle {
+  animation: intro-fade 0.7s ease 0.25s forwards;
+}
+
+body.is-loaded .order-form-controls {
+  animation: intro-fade 0.7s ease 0.35s forwards;
+}
+
+@keyframes intro-fade {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll reveal */
+.will-animate {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.will-animate.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.section-divider.will-animate {
+  transform: translateY(12px);
+}
+
+.section-divider.is-visible .divider-slogan {
+  animation: divider-reveal 0.8s ease forwards;
+}
+
+@keyframes divider-reveal {
+  from {
+    opacity: 0;
+    letter-spacing: -0.08em;
+    transform: scaleX(0.85);
+  }
+
+  to {
+    opacity: 1;
+    letter-spacing: normal;
+    transform: scaleX(1);
+  }
+}
+
+/* Stagger children */
+.stagger-parent .stagger-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.stagger-parent.is-visible .stagger-item {
+  opacity: 1;
+  transform: none;
+}
+
+.stagger-parent.is-visible .stagger-item:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.stagger-parent.is-visible .stagger-item:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.stagger-parent.is-visible .stagger-item:nth-child(3) {
+  transition-delay: 0.19s;
+}
+
+.stagger-parent.is-visible .stagger-item:nth-child(4) {
+  transition-delay: 0.26s;
+}
+
+.stagger-parent.is-visible .stagger-item:nth-child(5) {
+  transition-delay: 0.33s;
+}
+
+.stagger-parent.is-visible .stagger-item:nth-child(6) {
+  transition-delay: 0.4s;
+}
+
+.stagger-parent.is-visible .stagger-item:nth-child(7) {
+  transition-delay: 0.47s;
+}
+
+.stagger-parent.is-visible .stagger-item:nth-child(8) {
+  transition-delay: 0.54s;
+}
+
+/* Order parallax */
+.order-section {
+  --parallax-y: 0px;
+}
+
+.order-section::after {
+  transform: translateY(var(--parallax-y, 0));
+  will-change: transform;
+}
+
+/* Buttons */
+.btn {
+  transition:
+    opacity 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn:not(.btn-qty):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(182, 142, 118, 0.35);
+}
+
+.btn:not(.btn-qty):active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Nav links */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Social icons */
+.social-link img {
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.social-link:hover img {
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+
+/* Upsell cards */
+.upsell-item,
+.upsell-menu-item {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.upsell-item:hover,
+.upsell-menu-item:hover {
+  transform: translateY(-3px);
+}
+
+/* Badge pulse */
+.badge-black {
+  animation: badge-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(8, 8, 8, 0.25);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(8, 8, 8, 0);
+  }
+}
+
+/* Form focus */
+.form-input {
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.form-input:focus {
+  box-shadow: 0 0 0 3px rgba(182, 142, 118, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Add to order */
+.add-link {
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.add-link.is-added {
+  color: #4a7c59;
+  pointer-events: none;
+}
+
+/* Menu image zoom */
+.menu-visual {
+  overflow: hidden;
+}
+
+.menu-img {
+  transition: transform 0.45s ease;
+}
+
+.menu-card:hover .menu-img {
+  transform: scale(1.05);
+}
+
+/* Quantity pop */
+@keyframes qty-pop {
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+.qty-value.is-pop {
+  display: inline-block;
+  animation: qty-pop 0.2s ease;
+}
+
+/* Star Program float (PC) */
+@keyframes program-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media screen and (min-width: 1025px) {
+  .program-visual .program-img {
+    animation: program-float 4s ease-in-out infinite;
+  }
+}
+
+/* Button ripple (jQuery) */
+.btn:not(.btn-qty) {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  animation: btn-ripple-spread 0.65s ease-out forwards;
+}
+
+.btn.is-pressing:not(.btn-qty) {
+  transform: translateY(0) scale(0.97);
+}
+
+@keyframes btn-ripple-spread {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Specials card tilt (jQuery) */
+.specials-card {
+  transition: transform 0.15s ease-out;
+  transform-style: preserve-3d;
+}
+
+.will-animate.specials-card.is-visible {
+  transition:
+    opacity 0.6s ease,
+    transform 0.15s ease-out;
+}
+
+/* Courses image slider */
+.courses-visual {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  position: relative;
+  z-index: 2;
+}
+
+.courses-slider {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  position: relative;
+}
+
+.courses-slider-viewport {
+  flex: 1;
+  overflow: hidden;
+  width: 100%;
+  min-height: 32rem;
+}
+
+.courses-slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.courses-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  height: 100%;
+}
+
+.courses-slider-dots {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  padding: 0.8rem 1.4rem;
+  pointer-events: auto;
+}
+
+.courses-dot {
+  width: 1.2rem;
+  height: 1.2rem;
+  padding: 0;
+  cursor: pointer;
+  background-color: #d4c4b8;
+  border: none;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.courses-dot.is-active {
+  background-color: #b68e76;
+  transform: scale(1.2);
+}
+
+.courses-dot:hover {
+  background-color: #c4a894;
+}
+
+.courses-dot.is-active:hover {
+  background-color: #b68e76;
+}
+
+@media screen and (min-width: 1025px) {
+  .courses-slider-dots {
+    position: absolute;
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 2rem;
+    z-index: 5;
+  }
+
+  .courses-slider {
+    height: 100%;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .courses-slider-dots {
+    margin: 1.5rem auto 0;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar,
+  .order-section::after,
+  .header .header-container,
+  .header .header-logo {
+    transition: none;
+  }
+
+  body.is-loaded .header-logo,
+  body.is-loaded .order-title,
+  body.is-loaded .order-subtitle,
+  body.is-loaded .order-form-controls {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .will-animate,
+  .stagger-parent .stagger-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .section-divider.is-visible .divider-slogan {
+    animation: none;
+    opacity: 1;
+    letter-spacing: normal;
+    transform: none;
+  }
+
+  .btn,
+  .nav-link::after,
+  .social-link img,
+  .upsell-item,
+  .upsell-menu-item,
+  .form-input,
+  .add-link,
+  .menu-img {
+    transition: none;
+  }
+
+  .btn:not(.btn-qty):hover,
+  .upsell-item:hover,
+  .upsell-menu-item:hover,
+  .menu-card:hover .menu-img {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .social-link:hover img {
+    transform: none;
+  }
+
+  .form-input:focus {
+    transform: none;
+  }
+
+  .qty-value.is-pop,
+  .badge-black,
+  .program-visual .program-img {
+    animation: none;
+  }
+
+  .btn-ripple {
+    display: none;
+  }
+
+  .btn.is-pressing:not(.btn-qty) {
+    transform: none;
+  }
+
+  .specials-card {
+    transition: none;
+  }
+
+  .courses-slider-track {
+    transition: none;
+  }
+}
