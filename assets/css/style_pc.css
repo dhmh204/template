@@ -2,6 +2,8 @@
   --color-bg: #f1e8e3;
 
   --color-bg-header: #b68e76;
+
+  --specials-column-gap: clamp(0.8rem, 1vw, 1.5rem);
 }
 
 html {
@@ -12,7 +14,7 @@ body {
   font-family: "Roboto Slab", serif;
   font-optical-sizing: auto;
   font-style: normal;
-  color: #000000;
+  color: #000;
   background-color: var(--color-bg);
   font-size: 1.6rem;
 }
@@ -30,9 +32,26 @@ img {
   font-family: "Barlow", sans-serif;
 }
 
+.bg-cover-overlay::after {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
 .header {
-  position: relative;
-  z-index: 2;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.mobile-sheet-handle,
+.mobile-sheet-header,
+.mobile-nav-number,
+.mobile-nav-arrow,
+.mobile-menu-backdrop {
+  display: none;
 }
 
 .header::after {
@@ -41,9 +60,6 @@ img {
   width: 100%;
   height: calc(100% + 13.9rem);
   background-image: url(../images/shadow-header.png);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
   pointer-events: none;
   z-index: 1;
   left: 0;
@@ -53,7 +69,7 @@ img {
 
 .header-container {
   background-color: var(--color-bg-header);
-  color: white;
+  color: #fff;
   border-radius: 0 0 8rem 8rem;
   padding-top: 7.8rem;
   position: relative;
@@ -122,7 +138,6 @@ img {
 
 .social-list {
   display: flex;
-  gap: 0.8rem;
 }
 
 .social-item {
@@ -149,11 +164,13 @@ img {
   top: 0.6rem;
 }
 
-/* 1025px–1439px: container query (không phải breakpoint viewport) */
 @container (max-width: 1100px) {
+  .header-container {
+    padding-top: 1rem;
+  }
   .header-content {
     flex-wrap: wrap;
-    row-gap: 1.5rem;
+    row-gap: 0.5rem;
     justify-content: center;
     padding: 0 clamp(2rem, 4.5vw, 6.4rem) 2.5rem;
   }
@@ -185,7 +202,7 @@ img {
 
 .order-section::before,
 .star-program-section::before,
-.program-card:before,
+.program-card::before,
 .birthday-promo-section::before,
 .final-cta-section::before,
 .courses-section::before {
@@ -235,6 +252,8 @@ img {
 
 .order-form-controls {
   margin-bottom: 1.7rem;
+  position: relative;
+  z-index: 50;
 }
 
 .form-dropdown {
@@ -242,12 +261,17 @@ img {
   font-weight: 700;
   margin: 1rem 3.2rem 1.5rem 0.4rem;
   position: relative;
+  z-index: 1;
+}
+
+.form-dropdown.is-open {
+  z-index: 10;
 }
 
 .dropdown-selected {
   display: flex;
   justify-content: space-between;
-  background: white;
+  background: #fff;
   border-radius: 999px;
   width: 27vw;
   padding: 1.5rem 3rem;
@@ -256,8 +280,7 @@ img {
 
 .dropdown-menu {
   width: 27vw;
-  background: white;
-  border-radius: 5px;
+  background: #fff;
   position: absolute;
   top: 5.5rem;
   left: 0;
@@ -274,6 +297,8 @@ img {
 
 .dropdown-icon {
   width: 1.5rem;
+  display: block;
+  transition: transform 0.3s;
 }
 
 .dropdown-item {
@@ -283,16 +308,11 @@ img {
 
 .dropdown-item:hover {
   color: #fff;
-  background-color: #b68e76;
+  background-color: var(--color-bg-header);
 }
 
 .dropdown-item.active {
   font-weight: 700;
-}
-
-.dropdown-icon {
-  display: block;
-  transition: transform 0.3s;
 }
 
 .form-dropdown.is-open .dropdown-icon {
@@ -300,12 +320,10 @@ img {
 }
 
 .btn {
-  background: #b68e76;
-  border: none;
-  color: white;
-  cursor: pointer;
+  background: var(--color-bg-header);
+  color: #fff;
   opacity: 0.9;
-  text-decoration: none;
+  text-align: center;
 }
 
 .btn:hover {
@@ -344,7 +362,7 @@ img {
 .upsell-sidebar {
   position: absolute;
   right: 0;
-  background: white;
+  background: #fff;
   padding: 2.7rem 12.7rem 4.5rem 4.9rem;
   border-radius: 5rem 0 0 5rem;
   display: flex;
@@ -370,7 +388,7 @@ img {
   gap: 0.6rem;
 }
 
-.add-to-order-link {
+.add-to-order {
   font-size: 1.6rem;
   font-weight: 500;
 }
@@ -393,7 +411,9 @@ img {
 }
 
 .qty-value {
-  margin: 0 7px;
+  display: inline-block;
+  min-width: 25px;
+  text-align: center;
 }
 
 /* ===========================Start program */
@@ -412,10 +432,7 @@ img {
   position: absolute;
   width: 100%;
   height: 100%;
-  background-image: url(../images/shadow-start-program.png);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
+  background-image: url(../images/shadow-star-program.png);
   pointer-events: none;
   z-index: -1;
   left: -10%;
@@ -423,7 +440,7 @@ img {
 }
 
 .program-card {
-  background: white;
+  background: #fff;
   padding: 5.7rem 5rem;
   display: flex;
   align-items: center;
@@ -517,9 +534,6 @@ img {
   width: 100%;
   height: 100%;
   background-image: url(../images/shadow-program-visual.png);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
   pointer-events: none;
   z-index: 2;
   left: -100%;
@@ -587,7 +601,7 @@ img {
 /* ============================================BIRTHDAT-PROMO */
 .birthday-promo-section {
   position: relative;
-  margin-top: 13rem;
+  margin-top: 12rem;
   padding-bottom: 8.4rem;
   isolation: isolate;
 }
@@ -621,10 +635,7 @@ img {
 .birthday-img {
   display: block;
   width: 100%;
-  height: auto;
-
-  object-fit: initial;
-  object-position: initial;
+  height: 100%;
 }
 
 .birthday-content {
@@ -633,7 +644,7 @@ img {
   align-self: start;
 
   margin-right: calc(8.9% - 4rem);
-
+  margin-bottom: 2rem;
   position: relative;
   z-index: 2;
 }
@@ -677,8 +688,12 @@ img {
 }
 
 .form-input::placeholder {
-  color: #000000;
+  color: #000;
   font-weight: 700;
+}
+
+.form-input:focus::placeholder {
+  color: transparent;
 }
 
 .btn-signup {
@@ -724,7 +739,7 @@ img {
 }
 
 .menu-card {
-  background: #b68e76;
+  background: var(--color-bg-header);
   display: grid;
   grid-template-columns: minmax(34rem, 0.9fr) 1fr;
   border-radius: 11rem;
@@ -749,15 +764,14 @@ img {
 .menu-content {
   padding: 3.9rem 0 10rem 4.5rem;
   position: relative;
-  background: #b68e76;
+  background: var(--color-bg-header);
 }
 
 .menu-brand {
   font-size: 7.2rem;
-  color: white;
+  color: #fff;
   font-weight: 400;
   letter-spacing: 0.005em;
-  margin-bottom: -1.4rem;
 }
 
 .menu-brand span {
@@ -815,8 +829,8 @@ img {
   right: 0;
   bottom: 0;
   left: 0;
-  justify-content: center;
-  background-color: #000000;
+  z-index: 1;
+  overflow: hidden;
   color: #ffffff;
   font-size: 2.5rem;
   font-weight: 500;
@@ -935,9 +949,6 @@ img {
   display: block;
   width: 100%;
   height: auto;
-
-  object-fit: initial;
-  object-position: initial;
 }
 
 .branch-promo-content {
@@ -951,15 +962,10 @@ img {
   margin-top: 0;
 }
 
-.promo-cake-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 /* =============================== specials-section */
 .specials-section {
-  background: #d2d1ce url(../images/bg-specials-section.png) center/cover no-repeat;
+  background: #d2d1ce url(../images/bg-specials-section.png) center/cover
+    no-repeat;
   position: relative;
   padding-top: 12.5rem;
   padding-bottom: 19.3rem;
@@ -989,7 +995,8 @@ img {
   top: 0;
   width: 32rem;
   height: 100%;
-  background: url(../images/shadow-specials-section.png) right center / 100% 100% no-repeat;
+  background: url(../images/shadow-specials-section.png) right center / 100%
+    100% no-repeat;
   pointer-events: none;
   z-index: 1;
 }
@@ -1008,7 +1015,17 @@ img {
 }
 
 .shake-info {
-  width: 50%;
+  width: calc(50% - var(--specials-column-gap));
+  min-width: 0;
+}
+
+.shake-upsell {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  width: calc(50% - var(--specials-column-gap));
+  padding: 2.5rem 4rem 5.6rem;
 }
 
 .badge-black {
@@ -1062,26 +1079,35 @@ img {
 }
 
 .shake-actions {
-  display: flex;
-  gap: 1.3rem;
+  display: grid;
+  grid-template-columns: minmax(10rem, 13.2rem) max-content;
+  align-items: center;
+  gap: clamp(0.8rem, 1vw, 1.3rem);
+
+  width: 100%;
 }
 
 .btn-buy {
-  font-size: 1.7rem;
-  border-radius: 999px;
-  margin-left: 0.5rem;
-  width: 13.2rem;
+  width: 100%;
   height: 3.2rem;
-  text-align: left;
-  text-align: center;
+  margin-left: 0;
+  padding: 0;
+
+  border-radius: 999px;
+
+  font-size: 1.7rem;
   font-weight: 500;
-  padding-left: 0.4rem;
-  padding-top: 0.1rem;
   letter-spacing: 0.05em;
+  text-align: center;
 }
 
 .specials-qty {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+
   margin-top: 0.2rem;
+  white-space: nowrap;
 }
 
 .specials-qty .btn-qty {
@@ -1103,9 +1129,6 @@ img {
   width: 100%;
   height: 100%;
   background-image: url(../images/shadow-shake-upsell.png);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
   pointer-events: none;
   z-index: 2;
   left: -100%;
@@ -1190,7 +1213,7 @@ img {
   z-index: 0;
 }
 
-.final-cta-container>* {
+.final-cta-container > * {
   position: relative;
   z-index: 1;
 }
@@ -1258,7 +1281,6 @@ img {
 .courses-card {
   display: flex;
   background: #fff;
-  margin: 1rem 15.3rem;
   margin: 0 9.6rem 2.6rem;
   border-radius: 11rem;
   overflow: hidden;
@@ -1269,6 +1291,7 @@ img {
 .courses-content {
   width: 53.5%;
   padding-top: 7.1rem;
+  padding-right: clamp(2rem, 3vw, 4.8rem);
   padding-left: 4.8rem;
   padding-bottom: 7.8rem;
   position: relative;
@@ -1304,7 +1327,8 @@ img {
 }
 
 .btn-reserve {
-  width: 30rem;
+  width: 100%;
+  max-width: 30rem;
   height: 4.1rem;
   border-radius: 1.7rem;
   font-weight: 700;
@@ -1334,7 +1358,7 @@ img {
 .courses-contact {
   font-size: 1.7rem;
   letter-spacing: 0.025em;
-  color: #b68e76;
+  color: var(--color-bg-header);
   line-height: 2.3rem;
   margin-left: 0.2rem;
   margin-bottom: 1.8rem;
@@ -1353,7 +1377,11 @@ img {
 .courses-visual {
   flex: 1;
   position: relative;
-  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  position: relative;
+  z-index: 2;
 }
 
 .courses-img {
@@ -1362,8 +1390,56 @@ img {
   object-fit: cover;
   display: block;
   object-position: 69% 50%;
+  pointer-events: none;
+  user-select: none;
 }
 
+.courses-slider-viewport {
+  flex: 1;
+  overflow: hidden;
+  width: 100%;
+  min-height: 32rem;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.courses-slider-viewport:active {
+  cursor: grabbing;
+}
+
+.courses-slider-dots {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  padding: 0.8rem 1.4rem;
+  pointer-events: auto;
+}
+
+.courses-slider-track {
+  display: flex;
+  height: 100%;
+}
+.courses-slider {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  position: relative;
+}
+.courses-slide {
+  flex: 0 0 100%;
+}
+.courses-dot {
+  width: 1.2rem;
+  height: 1.2rem;
+  padding: 0;
+  cursor: pointer;
+  background-color: #d4c4b8;
+  border: none;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
 /*======================= site-footer */
 .site-footer {
   margin-top: 16.5rem;
@@ -1377,9 +1453,6 @@ img {
   width: 100%;
   height: 100%;
   background-image: url(../images/shadow-header.png);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
   pointer-events: none;
   z-index: 1;
   left: 0;
@@ -1387,7 +1460,7 @@ img {
 }
 
 .footer-container {
-  background: #b68e76;
+  background: var(--color-bg-header);
   border-radius: 8rem 8rem 0 0;
   padding-top: 7.2rem;
   padding-left: 4.2rem;
@@ -1447,7 +1520,6 @@ img {
 
 .footer-social-list {
   display: flex;
-  gap: 0.9rem;
 }
 
 .footer-nav-columns {
@@ -1500,7 +1572,7 @@ img {
   font-size: 1.9rem;
   height: 3.7rem;
   letter-spacing: 0.005em;
-  background: #000000;
+  background: #000;
   border-radius: 999px;
   font-weight: 700;
 }
